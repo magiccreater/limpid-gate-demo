@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from "./config";
 import { type LineItem, sumCents } from "./index";
 
 export interface FormatInvoiceOptions {
@@ -10,7 +11,7 @@ export function formatInvoiceTotal(
   options: FormatInvoiceOptions = {},
 ): string {
   const taxRate = options.taxRate ?? 0;
-  const currency = options.currency ?? "USD";
+  const currency = options.currency ?? DEFAULT_CURRENCY;
   if (taxRate < 0 || taxRate > 1) {
     throw new RangeError("taxRate must be between 0 and 1");
   }
