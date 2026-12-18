@@ -12,7 +12,7 @@ export function formatInvoiceTotal(
 ): string {
   const taxRate = options.taxRate ?? 0;
   const currency = options.currency ?? DEFAULT_CURRENCY;
-  if (taxRate < 0 || taxRate > 1) {
+  if (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 1) {
     throw new RangeError("taxRate must be between 0 and 1");
   }
   const subtotal = sumCents(items);
